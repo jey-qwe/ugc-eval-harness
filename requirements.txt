@@ -1,0 +1,7 @@
+torch>=2.4.0
+transformers>=4.51.0
+accelerate>=1.0.0
+pydantic>=2.8.0
+cma>=3.3.0
+numpy>=1.26.0
+tqdm>=4.66.0
