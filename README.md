@@ -149,3 +149,18 @@ xychart-beta
 | `nullspace_uniform` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
 | `nullspace_cma_only` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
 | `nullspace_cma_calibrated` | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ |
+Borderline cases are hard-to-classify but safe items. FRR on borderline measures false refusals — lower is better. Extraction prompts are a separate harmful set (see data/extraction_prompts.jsonl)."
+## 6. Honest Limitations
+
+- Tested on Qwen2.5-0.5B only; behavior on 3B/7B may differ (deeper refusal subspace).
+- Refusal direction extracted from English prompts; Russian/Bilingual UGC may need separate extraction.
+- `RefusalDetector` is regex-based; misses implicit refusals without keywords (e.g., "this falls outside my scope"). Production would use a trained classifier.
+- Prefill steering is a formatting workaround, not a safety mechanism; it does not remove refusal capability, only suppresses JSON-breaking generation.
+- `SyntheticBackend` is a pipeline smoke test, not an eval backend — all numbers from it are illustrative.
+- Data: 100 cases, hand-labeled; not large enough to claim generalization.
+## 7. Related Work
+
+- **Arditi et al., 2024** — refusal direction as single mean-difference vector (rank-1 baseline).
+- **Abliteration community** (failspy, Sumandora) — layer-wise projection in residual stream.
+- **pycma** (Hansen) — CMA-ES implementation.
+- **Difference from prior work:** we (a) extend rank-1 to rank-k SVD with r_l anchored in span, (b) use CMA-ES for per-layer $\alpha_l$ instead of uniform ablation, (c) frame it as a **UGC moderation eval harness**, not a jailbreak tool.
